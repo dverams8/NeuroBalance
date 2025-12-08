@@ -1,0 +1,22 @@
+[
+    {
+        "nombre": "Diego",
+        "email": "diego@correo.com",
+        "contrasenia": "1234"
+    },
+    {
+        "nombre": "Sofia",
+        "email": "sofia@correo.com",
+        "contrasenia": "1234"
+    },
+    {
+        "nombre": "Daniel",
+        "email": "daniel@correo.com",
+        "contrasenia": "1234"
+    },
+    {
+        "nombre": "Sabela",
+        "email": "sabela@correo.com",
+        "contrasenia": "1234"
+    }
+]

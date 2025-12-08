@@ -1,0 +1,145 @@
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.cal-container {
+  width: 100vw;
+  height: 100vh;
+  padding: 2vh 2vw;
+  background: #7fbdb4;
+  border-radius: 0;
+  color: #fff;
+  font-family: sans-serif;
+  opacity: 0.9;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* ===== MARCA DE AGUA ===== */
+.cal-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/logo.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 45%;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== HEADER CALENDARIO ===== */
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255,255,255,0.25);
+  padding: 1.5vh 2vw;
+  border-radius: 16px;
+  font-size: 2.8vh;
+  z-index: 1;
+}
+
+.cal-header h2 {
+  margin: 0;
+  font-size: 3vh;
+  font-weight: bold;
+}
+
+/* ===== BOTONES DEL HEADER ===== */
+.cal-header button {
+  width: 60px;
+  height: 60px;
+  font-size: 2.5vh;
+  border-radius: 50%;
+  background-color: rgba(255,255,255,0.6);
+}
+
+/* ===== GRILLA DEL CALENDARIO ===== */
+.cal-grid {
+  margin-top: 3vh;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1.2vh;
+  z-index: 1;
+}
+
+.cal-dia-semana {
+  text-align: center;
+  font-size: 2vh;
+  opacity: 0.9;
+  font-weight: bold;
+}
+
+/* ===== DÍAS DEL CALENDARIO ===== */
+.cal-dia {
+  text-align: center;
+  padding: 2.3vh 0;
+  background: rgba(255,255,255,0.35);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 2.5vh;
+  font-weight: 500;
+}
+
+.cal-dia:hover {
+  background: rgba(255,255,255,0.55);
+}
+
+.cal-dia.sel {
+  background: rgba(255,255,255,0.9);
+  color: #000;
+  font-weight: bold;
+}
+
+/* ===== PANEL DE REGISTROS ===== */
+.cal-panel-registros {
+  margin-top: auto;
+  background: rgba(255,255,255,0.25);
+  padding: 2vh 2vw;
+  border-radius: 16px;
+  font-size: 2vh;
+  z-index: 1;
+}
+
+/* ===== BOTÓN DESCARGAR ===== */
+.cal-descargar {
+  margin-top: 2vh;
+  width: 100%;
+  padding: 2.5vh;
+  border: none;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.5);
+  cursor: pointer;
+  font-size: 2.3vh;
+  font-weight: bold;
+}
+/* Contenedor general de la pantalla del calendario */
+.pantalla-calendario {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;        
+  width: 100vw;
+  overflow: hidden;       
+}
+
+.pantalla-calendario header {
+  flex-shrink: 0;         
+}
+
+.cal-container {
+  flex-grow: 1;
+  overflow-y: auto;       
+}
+
+.cal-container {
+  font-size: 0.8rem;
+}
+
+/* Destaca días con registros */
+.cal-dia.con-registro {
+  background: rgba(255, 200, 0, 0.7); /* amarillo semi-transparente */
+  font-weight: bold;
+}

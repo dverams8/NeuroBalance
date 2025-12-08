@@ -1,0 +1,103 @@
+/* ===== Fondo general ===== */
+body {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background-color: #6CA89E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Imagen de fondo semitransparente */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/logo.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.25; /* Controla el nivel de transparencia */
+  z-index: 0;
+}
+
+/* Asegura que el contenido esté por encima */
+.contrasenia-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Contenedor principal ===== */
+.contrasenia-container {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 12px;
+width: 320px;
+padding: 30px;
+border-radius: 25px;
+background-color: rgba(255, 255, 255, 0.15); /* fondo translúcido */
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+color: #033c52;
+backdrop-filter: blur(8px);
+}
+
+/*======Texto de Localizacion======*/
+.contrasenia-container h1 {
+font-size: 2rem;
+margin-bottom: 20px;
+text-align: center;
+}
+
+
+/* ===== Inputs ===== */
+.contrasenia-container input {
+width: 100%;
+padding: 14px;
+border: none;
+background-color: #dce1f4; /* gris-lila suave */
+color: #333;
+font-size: 1rem;
+text-align: center;
+outline: none;
+transition: all 0.3s ease;
+}
+
+.contrasenia-container input:focus {
+background-color: #e7ebf8;
+box-shadow: 0 0 0 2px #90d4cf;
+}
+
+/* ===== Mensaje de validación ===== */
+.contrasenia-container p {
+margin: 5px 0;
+font-size: 0.9rem;
+font-weight: 500;
+}
+
+/* ===== Botón general ===== */
+.contrasenia-container button {
+width: 100%;
+padding: 14px;
+border: none;
+border-radius: 30px;
+background-color: #dce1f4;
+color: #033c52;
+font-size: 1rem;
+cursor: pointer;
+transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.contrasenia-container button:hover {
+background-color: #e7ebf8;
+transform: scale(1.03);
+}
+
+/* ===== Desactivar botón si email inválido ===== */
+.contrasenia-container input:disabled {
+background-color: #cfd5e4;
+cursor: not-allowed;
+}

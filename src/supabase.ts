@@ -1,0 +1,6 @@
+import { createClient } from "@supabase/supabase-js";
+
+const VITE_SUPABASE_URL="https://pmntibzigqprsihmcjrq.supabase.co"
+const VITE_SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBtbnRpYnppZ3FwcnNpaG1janJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM1NTAyODYsImV4cCI6MjA3OTEyNjI4Nn0.EaLIB454J8M9pvsWi02UqQGbnbbfA81-00t2O4M092Q"
+
+export const supabase = createClient(VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY);
