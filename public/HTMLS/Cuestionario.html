@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,6 +8,13 @@
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="./../Paginas/Mains/MainCuestionario.tsx"></script>
+    <script
+      type="module"
+      src="/src/Paginas/Mains/MainCuestionario.tsx"
+    ></script>
+    <script type="module">
+      import { checkAuth } from "/src/Componentes/checkAuth.ts";
+      checkAuth();
+    </script>
   </body>
 </html>

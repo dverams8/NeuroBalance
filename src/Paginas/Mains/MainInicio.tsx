@@ -1,6 +1,9 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import Inicio from '../Inicio'
+import { checkAuth } from "./../../Componentes/checkAut";
+
+checkAuth();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

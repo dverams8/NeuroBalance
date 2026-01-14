@@ -1,4 +1,4 @@
-import React, { useState, ChangeEvent, FC } from "react";
+import React, { useState, useEffect, FC } from "react";
 import "../CSS/NuevoDolor.css";
 import Header from "../Componentes/Header";
 import ModalNota from "./../Componentes/ModalNota";
@@ -8,14 +8,29 @@ const NuevoDolor: FC = () => {
   const [intensidad, setIntensidad] = useState<number>(50);
   const [tratamiento, setTratamiento] = useState<string>("Tratamiento");
   const [fechaSeleccionada, setFechaSeleccionada] = useState<Date>(new Date());
-  const [fechaFormateada, setfechaFormateada] = useState("")
+  const [fechaFormateada, setfechaFormateada] = useState("");
+  const [notaAgregada, setnotaAgregada] = useState(false)
 
-  // Estados para el Modal
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [nota, setNota] = useState<string>("");
 
-  //States para el usuario
-  const [usuarioActual, setusuarioActual] = useState(localStorage.getItem("usuario_id") || 0);
+  const usuarioActual = parseInt(localStorage.getItem("usuario_id") || "", 10);
+
+  if (isNaN(usuarioActual)) {
+    window.location.href = "http://localhost:5173/";
+    return null;
+  }
+
+  function formatear(fecha: Date): string {
+    const dia = String(fecha.getDate()).padStart(2, "0");
+    const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+    const anio = fecha.getFullYear();
+    return `${dia}-${mes}-${anio}`;
+  }
+
+  useEffect(() => {
+    setfechaFormateada(formatear(fechaSeleccionada));
+  }, [fechaSeleccionada]);
 
   const cambiarDia = (incremento: number): void => {
     const nuevaFecha = new Date(fechaSeleccionada);
@@ -23,31 +38,24 @@ const NuevoDolor: FC = () => {
     setFechaSeleccionada(nuevaFecha);
   };
 
-  const formatearFecha = (fecha: Date): string => {
-    const dia = String(fecha.getDate()).padStart(2, "0");
-    const mes = String(fecha.getMonth() + 1).padStart(2, "0");
-    const anio = fecha.getFullYear();
-    setfechaFormateada(`${dia}/${mes}/${anio}`);
-    return `${dia}/${mes}/${anio}`;
-  };
-
   async function guardarRegistro() {
     const { error } = await supabase.from("Registros").insert([
       {
-        intensidad: intensidad,
-        tratamiento: tratamiento,
+        intensidad,
+        tratamiento,
         fecha: fechaFormateada,
         notas: nota,
-        id_user: parseInt(usuarioActual.toString()),
+        id_user: 2,
       },
     ]);
 
     if (error) {
-      alert("Error al guardar el registro: " + error.message)
-      return
+      alert("Error al guardar el registro: " + error.message);
+      return;
     }
 
-    alert("Registro almacenado correctamente")
+    alert("Registro almacenado correctamente");
+    setnotaAgregada(true);
   }
 
   return (
@@ -58,16 +66,14 @@ const NuevoDolor: FC = () => {
         <div className="cal-header">
           <button onClick={() => cambiarDia(-1)}>◀</button>
 
-          {/* Div redondeado central */}
           <div className="cal-date-container">
-            <h2>{formatearFecha(fechaSeleccionada)}</h2>
+            <h2>{fechaFormateada}</h2>
           </div>
 
           <button onClick={() => cambiarDia(1)}>▶</button>
         </div>
 
         <div className="pt-content">
-          {/* Fila 1: Intensidad */}
           <div className="pt-slider-section">
             <label className="pt-label">Intensidad</label>
             <div className="pt-slider-row">
@@ -83,13 +89,13 @@ const NuevoDolor: FC = () => {
             </div>
           </div>
 
-          {/* Fila 2: Nota y Tratamiento juntos */}
           <div className="pt-inputs-row">
             <div className="pt-btn-note-container">
               <button className="pt-btn" onClick={() => setIsModalOpen(true)}>
-                Añadir Nota
+                {nota.length > 0 ? "Editar Nota" : "Agregar Nota"}
               </button>
             </div>
+
             <div className="pt-select-container">
               <select
                 className="pt-select"
@@ -104,15 +110,11 @@ const NuevoDolor: FC = () => {
             </div>
           </div>
 
-          {/* Fila 3: Guardar al final */}
-          <button
-            className="pt-btn-save"
-            onClick={() => guardarRegistro()}
-          >
+          <button className="pt-btn-save" onClick={guardarRegistro}>
             Guardar Informe
           </button>
         </div>
-        {/* Renderizado del Modal */}
+
         <ModalNota
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}

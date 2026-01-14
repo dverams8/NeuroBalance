@@ -25,7 +25,7 @@ function Login() {
     localStorage.setItem("usuario_correo", usuario.correo);
 
     console.log("Login exitoso");
-    window.location.href = "/inicio";
+    window.location.href = "/public/HTMLS/Inicio.html";
   }
 
   return (
@@ -49,7 +49,7 @@ function Login() {
       <button
         type="button"
         className="link"
-        onClick={() => window.location.href = "/NuevaCuenta"}
+        onClick={() => window.location.href = "/public/HTMLS/NuevaCuenta"}
       >
         No tengo cuenta
       </button>
@@ -57,7 +57,7 @@ function Login() {
       <button
         type="button"
         className="link"
-        onClick={() => window.location.href = "/Contrasenia"}
+        onClick={() => window.location.href = "/public/HTMLS/RecuContrasenia"}
       >
         He olvidado mi contraseña
       </button>

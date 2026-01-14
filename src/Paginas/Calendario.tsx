@@ -21,8 +21,12 @@ export default function Calendar() {
   const [diaSeleccionado, setDiaSeleccionado] = useState<number | null>(null);
   const [registrosMes, setRegistrosMes] = useState<Registro[]>([]);
   const [registrosDia, setRegistrosDia] = useState<Registro[]>([]);
-  const [usuarioActual, setusuarioActual] = useState(localStorage.getItem("usuario_id") || 0);
+  const usuarioActual = parseInt(localStorage.getItem("usuario_id") || "", 10);
 
+  if (isNaN(usuarioActual)) {
+    window.location.href = "http://localhost:5173/";
+    return null;
+  }
 
   const fechaBase = new Date(anioActual, mesActual, 1);
   const primerDiaSemana = fechaBase.getDay() === 0 ? 6 : fechaBase.getDay() - 1;
@@ -35,7 +39,7 @@ export default function Calendar() {
     const { data, error } = await supabase
       .from("Registros")
       .select("*")
-      .eq("id_user", parseInt(usuarioActual.toString()));
+      .eq("id_user", 2 /*parseInt(usuarioActual.toString())*/);
 
     if (error) {
       console.error("Error cargando registros:", error);
@@ -163,7 +167,9 @@ export default function Calendar() {
               <ul>
                 {registrosDia.map((r) => (
                   <li key={r.id}>
-                    {r.tratamiento} {r.notas ? `- {r.notas}` : ""}
+                    {`Tratamiento: ` + r.tratamiento}{" "}
+                    {r.notas ? `- {r.notas}` : ""}{" "}
+                    {`(Intensidad: ` + r.intensidad + `/100)`}
                   </li>
                 ))}
               </ul>
@@ -176,7 +182,6 @@ export default function Calendar() {
         </div>
 
         <button className="cal-descargar">⬇ Descargar calendario</button>
-        {usuarioActual}
       </div>
     </div>
   );

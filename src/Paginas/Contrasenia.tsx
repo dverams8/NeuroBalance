@@ -47,7 +47,7 @@ const Contrasenia = () => {
     }
 
     alert("Contraseña actualizada correctamente")
-    window.close()
+    window.location.href = "/Login"
   }
 
   return (
@@ -74,7 +74,7 @@ const Contrasenia = () => {
         onChange={(e) => setNuevaContra(e.target.value)}
       />
 
-      <button type="button" onClick={() => window.close()}>
+      <button type="button" onClick={() => window.location.href = "/Login"}>
         Salir
       </button>
       <button type="button" onClick={cambiarContrasenia}>

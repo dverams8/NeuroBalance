@@ -53,8 +53,7 @@ const Cuenta = () => {
     }
 
     alert("Usuario creado correctamente")
-    window.open("http://localhost:5173/index.html")
-    window.close;
+    window.location.href = "/Login"
   }
 
   return (
@@ -89,7 +88,7 @@ const Cuenta = () => {
         onChange={(e) => setContra(e.target.value)}
       />
 
-      <button type="button" onClick={() => window.close()}>
+      <button type="button" onClick={() => window.location.href = "/Login"}>
         Salir
       </button>
       <button type="button" onClick={crearUsuario}>

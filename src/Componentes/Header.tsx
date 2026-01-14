@@ -6,7 +6,7 @@ import "../CSS/Header.css";
 const Header = () => {
 
   function IrInicio() {
-    window.location.href = "/inicio"
+    window.location.href = "/src/Mains/MainInicio.tsx"
   }
 
   function Perfil(){

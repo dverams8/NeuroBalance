@@ -1,39 +1,18 @@
 import React from "react";
 import "./../CSS/Cuestionario.css";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faGear, faHouse, faUser } from '@fortawesome/free-solid-svg-icons';
-
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faGear, faHouse, faUser } from "@fortawesome/free-solid-svg-icons";
 
 function Cuestionario() {
+  const usuarioActual = parseInt(localStorage.getItem("usuario_id") || "", 10);
+
+  if (isNaN(usuarioActual)) {
+    window.location.href = "http://localhost:5173/";
+    return null;
+  }
+
   return (
     <>
-    
-
-    <div className="mes-container">
-        <div className='left-icons'>
-            <div className="icon-circle" onClick={() => close()}>
-                <>
-                    <FontAwesomeIcon icon={faHouse} />
-                </>
-            </div>
-            <div className="icon-circle">
-                <>
-                    <FontAwesomeIcon icon={faGear} />
-                </>
-            </div>
-        </div>
-        <div className="month-nav">
-          <i className="fa-solid fa-arrow-left arrow"></i>
-          <span className="month-text">ENERO</span>
-          <i className="fa-solid fa-arrow-right arrow"></i>
-        </div>
-
-            <div className="icon-circle profile" onClick={() => window.open('http://localhost:5173/index.html')}>
-                <>
-                    <FontAwesomeIcon icon={faUser} />
-                </>
-            </div>
-      </div>
 
       <div className="content">
         <div className="left-panel"></div>
